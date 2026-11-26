@@ -23,10 +23,10 @@ var GEOTEC_APPLICATIONS = [
   { id: 'icgtr', nom: 'IC GTR', sigle: 'GTR', cadre: true,
     detail: 'Identification et classification des sols',
     url: 'https://script.google.com/macros/s/AKfycbzU7RVKCy8BEsjmXJ0Gi7bZdz6RHWWwfWbsMtVh4HLig7X_xkD4u9PVmiJCLbPB0vIMzA/exec' },
-  /* projet séparé depuis le 26/11/2026 : coller ici l'adresse /exec du nouveau projet granulats une fois déployé */
+  /* projet séparé depuis le 26/11/2026 */
   { id: 'granulats', nom: 'Essais sur granulats', sigle: 'GRA', cadre: true,
     detail: 'Essais sur granulats et formulation béton',
-    url: '' },
+    url: 'https://script.google.com/macros/s/AKfycbwsLcRS3F5A8-SJqFZicZOKA9XrrU9gZzKz-Q1ncDAqEjDOyF9vepK0JhicTdV0OfPT/exec' },
   { id: 'mecaniques', nom: 'Essais mécaniques', sigle: 'MÉC', cadre: true,
     detail: 'Sols (oedomètre, cisaillement…) et roches (UCS, Point Load, traction), PV',
     url: 'https://script.google.com/macros/s/AKfycbyBjHghD-uYHrQcFtyUHq_8hZgRl7ElcmTcMdZBZ4sNoLUDekIgL39awbC_5ZbUR_8Paw/exec' },
