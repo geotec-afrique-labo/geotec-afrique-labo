@@ -5,7 +5,7 @@
  *  nom         : nom affiché sur la tuile
  *  detail      : une ligne d'explication sous le nom
  *  sigle       : 2 à 4 lettres affichées dans la pastille
- *  url         : adresse /exec du déploiement Apps Script (Déployer > Gérer les déploiements > URL de l'application Web)
+ *  url         : https://script.google.com/macros/s/AKfycbwsLcRS3F5A8-SJqFZicZOKA9XrrU9gZzKz-Q1ncDAqEjDOyF9vepK0JhicTdV0OfPT/exec
  *  cadre       : true  = l'application s'ouvre dans le lanceur (son Code.gs accepte ?cadre=1)
  *                false = l'application s'ouvre dans Chrome (code non modifié ou non disponible)
  *  alerte      : true  = le lanceur vérifie chaque minute s'il y a du travail en attente (adresse ...?alerte=1)
@@ -20,9 +20,13 @@ var GEOTEC_APPLICATIONS = [
   { id: 'programmes', nom: 'Programme d’essais (ingénierie)', sigle: 'PE', cadre: true, alerte: true,
     detail: 'Fiches des ingénieurs : essais à programmer et feuilles de travail',
     url: 'https://script.google.com/macros/s/AKfycbyKxBjZ1OG7-KC6iHsMkg6SnmK3ozZ5tid_rXD4SfQmim-83OPUpo-QXWU2dF9weY-L/exec' },
-  { id: 'icgtr', nom: 'IC GTR et granulats', sigle: 'GTR', cadre: true,
-    detail: 'Identification et classification des sols, essais sur granulats',
+  { id: 'icgtr', nom: 'IC GTR', sigle: 'GTR', cadre: true,
+    detail: 'Identification et classification des sols',
     url: 'https://script.google.com/macros/s/AKfycbzU7RVKCy8BEsjmXJ0Gi7bZdz6RHWWwfWbsMtVh4HLig7X_xkD4u9PVmiJCLbPB0vIMzA/exec' },
+  /* projet séparé depuis le 26/11/2026 : coller ici l'adresse /exec du nouveau projet granulats une fois déployé */
+  { id: 'granulats', nom: 'Essais sur granulats', sigle: 'GRA', cadre: true,
+    detail: 'Essais sur granulats et formulation béton',
+    url: '' },
   { id: 'mecaniques', nom: 'Essais mécaniques', sigle: 'MÉC', cadre: true,
     detail: 'Sols (oedomètre, cisaillement…) et roches (UCS, Point Load, traction), PV',
     url: 'https://script.google.com/macros/s/AKfycbyBjHghD-uYHrQcFtyUHq_8hZgRl7ElcmTcMdZBZ4sNoLUDekIgL39awbC_5ZbUR_8Paw/exec' },
