@@ -34,7 +34,7 @@ var GEOTEC_APPLICATIONS = [
     detail: 'Essais sur le terrain',
     url: 'https://script.google.com/macros/s/AKfycbz6jr_Y1pV9ucecL9W45Mg4ZEM2B0Y6d7Mbv7Ckzvrt_yIvpl436eHscYHEG--OrUQFhA/exec' },
   { id: 'rc', nom: 'Compression, traction et fendage', sigle: 'RC', cadre: true,
-    detail: 'Rc et module d’élasticité, traction des sols-ciment, fendage des pavés',
+    detail: 'Rc et module d’élasticité, traction des sols-ciment, fendage des pavés, carottes de béton',
     url: 'https://script.google.com/macros/s/AKfycbywG3WyWhl9gpOxLYV2p57v5hZo3EQNX01McB2Q5_cPOaYHZ-JvEheEnzzIU7zieJ7f/exec' },
   { id: 'registrebeton', nom: 'Registre compression béton', sigle: 'RCB', cadre: true,
     detail: 'Registre des PV béton',
