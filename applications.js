@@ -1,64 +1,60 @@
 /*
- * LISTE DES APPLICATIONS DU LANCEUR MDB-LAB_APP — seul fichier à modifier pour ajouter, retirer ou renommer une application.
+ * LISTE DES APPLICATIONS DU LANCEUR — seul fichier à modifier pour ajouter, retirer ou renommer une application.
  *
- *  id          : mot court sans espace ni accent (sert à l’adresse  ...?app=id  et au choix « au démarrage »)
+ *  id          : mot court sans espace ni accent (sert à l'adresse  ...?app=id  et au choix « au démarrage »)
  *  nom         : nom affiché sur la tuile
- *  detail      : une ligne d’explication sous le nom
+ *  detail      : une ligne d'explication sous le nom
  *  sigle       : 2 à 4 lettres affichées dans la pastille
- *  url         : adresse /exec du déploiement Apps Script (Déployer > Gérer les déploiements > URL de l’application Web)
- *  cadre       : true  = l’application s’ouvre dans le lanceur (son Code.gs accepte ?cadre=1)
- *  alerte      : true  = le lanceur vérifie chaque minute les fiches en attente (Programme d’essais seulement)
+ *  url         : https://script.google.com/macros/s/AKfycbwsLcRS3F5A8-SJqFZicZOKA9XrrU9gZzKz-Q1ncDAqEjDOyF9vepK0JhicTdV0OfPT/exec
+ *  cadre       : true  = l'application s'ouvre dans le lanceur (son Code.gs accepte ?cadre=1)
+ *                false = l'application s'ouvre dans Chrome (code non modifié ou non disponible)
+ *  alerte      : true  = le lanceur vérifie chaque minute s'il y a du travail en attente (adresse ...?alerte=1)
+ *                et l'affiche : pastille rouge sur la tuile, bandeau, cloche, son (Programme d'essais seulement)
  *
- *  Une application sans adresse (url: '') n’est pas affichée : il suffit de coller son adresse /exec pour la faire apparaître.
- *  Après une modification : enregistrer le fichier sur GitHub, puis fermer et rouvrir le lanceur sur les tablettes.
+ *  Une application sans adresse (url: '') n'est pas affichée : utile tant qu'elle n'est pas encore déployée.
+ *
+ * Après une modification : enregistrer le fichier sur GitHub, puis fermer et rouvrir le lanceur sur les tablettes
+ * (deux fois si l'ancienne liste s'affiche encore).
  */
-var MDBLAB_APPLICATIONS = [
-  /* ---------- Essais et PV ---------- */
+var GEOTEC_APPLICATIONS = [
+  { id: 'programmes', nom: 'Programme d’essais (ingénierie)', sigle: 'PE', cadre: true, alerte: true,
+    detail: 'Fiches des ingénieurs : essais à programmer et feuilles de travail',
+    url: 'https://script.google.com/macros/s/AKfycbyKxBjZ1OG7-KC6iHsMkg6SnmK3ozZ5tid_rXD4SfQmim-83OPUpo-QXWU2dF9weY-L/exec' },
   { id: 'icgtr', nom: 'IC GTR', sigle: 'GTR', cadre: true,
-    detail: 'Identification et classification des sols (GTR)',
-    url: 'https://script.google.com/macros/s/AKfycbzpRyVNqZig_8sLco5ehxmw-r6ISXKT9nA_1XppN49-62qDQYsAflbC8g821OFARzkrFQ/exec' },
+    detail: 'Identification et classification des sols',
+    url: 'https://script.google.com/macros/s/AKfycbzU7RVKCy8BEsjmXJ0Gi7bZdz6RHWWwfWbsMtVh4HLig7X_xkD4u9PVmiJCLbPB0vIMzA/exec' },
+  /* projet séparé depuis le 26/11/2026 */
   { id: 'granulats', nom: 'Essais sur granulats', sigle: 'GRA', cadre: true,
-    detail: 'Granulats et formulation béton',
-    url: 'https://script.google.com/macros/s/AKfycbwr22HfJX7or4v4EHANpYhj4EZuhJwBoMYz4ry18dPIP649dC9D3uwbTr2a5Psxsjefxg/exec' },
-  { id: 'meca', nom: 'Essais mécaniques', sigle: 'MÉC', cadre: true,
-    detail: 'Sols (oedomètre, cisaillement…) et roches',
-    url: 'https://script.google.com/macros/s/AKfycbybx-MFc8Fg6oIXEIGBeBIMU9liWnPtDbEHtDroRgY1pXQ_VGqL-s1laCDm3MWlbys/exec' },
+    detail: 'Essais sur granulats et formulation béton',
+    url: 'https://script.google.com/macros/s/AKfycbwsLcRS3F5A8-SJqFZicZOKA9XrrU9gZzKz-Q1ncDAqEjDOyF9vepK0JhicTdV0OfPT/exec' },
+  { id: 'mecaniques', nom: 'Essais mécaniques', sigle: 'MÉC', cadre: true,
+    detail: 'Sols (oedomètre, cisaillement…) et roches (UCS, Point Load, traction), PV',
+    url: 'https://script.google.com/macros/s/AKfycbyBjHghD-uYHrQcFtyUHq_8hZgRl7ElcmTcMdZBZ4sNoLUDekIgL39awbC_5ZbUR_8Paw/exec' },
   { id: 'insitu', nom: 'Essais in situ', sigle: 'ISI', cadre: true,
-    detail: 'Pénétromètre, cône à sable, densitomètre, coupes de puits',
-    url: 'https://script.google.com/macros/s/AKfycbwzZJdBBML2SmzYCWj9A_VEfV4MuTso8RxvK1ICDrwGdOjrUU2Bw_TCTCo4rC9q2Dw9Cg/exec' },
+    detail: 'Essais sur le terrain',
+    url: 'https://script.google.com/macros/s/AKfycbz6jr_Y1pV9ucecL9W45Mg4ZEM2B0Y6d7Mbv7Ckzvrt_yIvpl436eHscYHEG--OrUQFhA/exec' },
   { id: 'rc', nom: 'Compression, traction et fendage', sigle: 'RC', cadre: true,
     detail: 'Rc et module d’élasticité, traction des sols-ciment, fendage des pavés',
-    url: 'https://script.google.com/macros/s/AKfycbz5edKPs4ESwppXoAFTgTatpnb09reZD_mR8R3Q3z9uUQbNIWr1NyKvY01bdBzia0zz/exec' },
-  { id: 'beton', nom: 'Registre béton', sigle: 'RCB', cadre: true,
-    detail: 'Registre des PV d’écrasement béton',
-    url: 'https://script.google.com/macros/s/AKfycbw5q49d-11CyRLHKvhlEqG8Mo_DwZtnx8JhJheYpEUeCPyhWvAUbswuQ92WkD67mI9b/exec' },
-  { id: 'neutre', nom: 'PV des essais', sigle: 'PV', cadre: true,
-    detail: 'PV à partir des modèles Excel du laboratoire',
-    url: 'https://script.google.com/macros/s/AKfycbwdp_5_MI_OSDekD9e0ZKnnxRAlNmQ8fixPNQP4v56Bue7KLj1JGVG27mW1E5_V9n3G5g/exec' },
-  /* ---------- Suivi du laboratoire ---------- */
-  { id: 'programme', nom: 'Programme d’essais', sigle: 'PE', cadre: true, alerte: true,
-    detail: 'Fiches des ingénieurs : essais à programmer',
-    url: 'https://script.google.com/macros/s/AKfycbwjxT7pii7oILKb8Knoc4p5f4rRD9zXMuEyEcgmIzJOZqAzhiObg15mziZReAXA4vM/exec' },
-  { id: 'reception', nom: 'Réception des échantillons', sigle: 'REC', cadre: true,
-    detail: 'Registre de réception des échantillons',
-    url: 'https://script.google.com/macros/s/AKfycbzBwjwa4gwd9xpydz9M7Kd1recVk_oG5VsK8av-EBHqq-CC_zX9KBaLYq81kzC01NjNvg/exec' },
-  { id: 'suivi', nom: 'Suivi des essais', sigle: 'SE', cadre: true,
-    detail: 'Avancement des essais par dossier',
-    url: 'https://script.google.com/macros/s/AKfycbx1Tztw3RyzF4TMpBTFx8UEXmbJ_QCHkuJQGA7UGBTCEMiR7wKUvCg9McFPYHf2Yg2t9Q/exec' },
+    url: 'https://script.google.com/macros/s/AKfycbywG3WyWhl9gpOxLYV2p57v5hZo3EQNX01McB2Q5_cPOaYHZ-JvEheEnzzIU7zieJ7f/exec' },
+  { id: 'registrebeton', nom: 'Registre compression béton', sigle: 'RCB', cadre: true,
+    detail: 'Registre des PV béton',
+    url: 'https://script.google.com/macros/s/AKfycbzti1vRF_MgbdHTWVQsGTFfbvHAMhzZbxQ7J19NdZlt1DOA0JszeUFnuMnXva74G6tj/exec' },
   { id: 'suivibeton', nom: 'Suivi béton', sigle: 'SB', cadre: true,
     detail: 'Suivi des prélèvements et des écrasements',
-    url: 'https://script.google.com/macros/s/AKfycbx4GFc0blPl2sg8rEwTpMmSKCvCp6Y_iAZxDPMqUyfe7IIaGR-7n6TwnAmEYYEMwYjYiA/exec' },
-  /* ---------- Gestion du laboratoire ---------- */
-  { id: 'facturation', nom: 'Affaires et facturation', sigle: 'FAC', cadre: true,
-    detail: 'Suivi des affaires et de la facturation',
-    url: 'https://script.google.com/macros/s/AKfycby8gKmMa2c7ps6b-UE_Wt9b-VOdCc745Ho7IyGDLFyN-_Q2BAVUEuFpOJAKZEan4ICj/exec' },
-  { id: 'materiel', nom: 'Gestion du matériel', sigle: 'MAT', cadre: true,
-    detail: 'Sorties et retours du matériel',
-    url: 'https://script.google.com/macros/s/AKfycbwbPD2tIiaQlUpF9MEPH-0CHGWVGgSs90Bp3e4QArLYqpruckOf5IT9DqUbfjHnhZIg/exec' },
+    url: 'https://script.google.com/macros/s/AKfycbyq0X9sygWTGe4SjgsS63VqnBGW8WaqqJOoOti5SNLiezrUMFilk9u92smcCqyNxH4l/exec' },
+  { id: 'reception', nom: 'Réception des échantillons', sigle: 'L22', cadre: true,
+    detail: 'Registre de réception EN-LAB-22',
+    url: 'https://script.google.com/macros/s/AKfycbz4W0lCxWFN61ik63F84SzNzqy86FdT9U_bgHNmGe2T5bIWV0GK0x3IqQFRbJgzgOvbLQ/exec' },
+  { id: 'suiviessais', nom: 'Suivi des essais', sigle: 'SE', cadre: true,
+    detail: 'Avancement des essais par dossier',
+    url: 'https://script.google.com/macros/s/AKfycbxbLxdiUIg-hmjrKeS2ogyQKZ1iZahwU-ewi7tfOEtmo60U-GQIaxSaD-UcU_fAwcZuTg/exec' },
+  { id: 'materiel', nom: 'Gestion du matériel', sigle: 'L09', cadre: true,
+    detail: 'Sorties et retours du matériel EN-LAB-09',
+    url: 'https://script.google.com/macros/s/AKfycbwUZEe1VlrAt_hdo5Sc8kK7DnCydZDdmpl3E-gCQbEfgiOc5km4Ai0-O6rGtYV_D6zv/exec' },
   { id: 'metrologie', nom: 'Métrologie', sigle: 'MET', cadre: true,
-    detail: 'Étalonnages et vérifications des équipements',
-    url: 'https://script.google.com/macros/s/AKfycbzWSbhGK_CNV3zxlo-YYbf8F0Ltzk18m9ouFKXRxiVXO1y4VjE7LFV2MAyn7rSFoKq5-A/exec' },
-  { id: 'todo', nom: 'To-Do list', sigle: 'TD', cadre: true,
-    detail: 'Tâches et rappels',
-    url: 'https://script.google.com/macros/s/AKfycbxKcmtRWF_6KglwRHn8mwlgTgPeJI-phDuH5zXCndMnGTIXavG7Zcz-ubxpqI4jWF8/exec' }
+    detail: 'Étalonnages et vérifications EN-LAB-MET',
+    url: 'https://script.google.com/macros/s/AKfycbxEv3l_HuEMTwwelUManT3T9D6bYarVi2RMWaDtfD96p1dUpkd2VrSRRIoSoQaVfa8fKA/exec' },
+  { id: 'facturation', nom: 'Affaires et facturation', sigle: 'FAC', cadre: true,
+    detail: 'Suivi des affaires du laboratoire',
+    url: 'https://script.google.com/macros/s/AKfycbz7HXAp2hbIsJTJyb8KK_yPFQR8SYlV7BKNKlmoSzJKiXvPMiwFQzP9r6ViuIJAsnMy/exec' }
 ];
